@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Target,
   Download,
+  Image as ImageIcon,
   Share2,
 } from 'lucide-react';
 import { parseResumeFile, analyzeResumeText, ResumeParseError } from '../lib/fileParser';
@@ -101,34 +102,90 @@ export default function AtsChecker() {
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
-  const handleDownloadReport = () => {
+  const handleDownloadPdf = () => {
     if (!result) return;
-    const lines = [
-      'RESUMEFIXR — ATS READINESS REPORT',
-      '=================================',
-      `File: ${file?.name || 'Resume'}`,
-      `Total Score: ${result.totalScore} / 100 (${result.gradeLabel})`,
-      `Length: ${result.wordCount} words (~${result.pageCount} page(s))`,
-      '',
-      'CATEGORY BREAKDOWN:',
-      ...result.categories.map((c) => `- ${c.name}: ${c.score}/${c.maxScore} (${c.summary})`),
-      '',
-      'IDENTIFIED STRENGTHS:',
-      ...(result.strengths.length ? result.strengths.map((s) => `+ ${s}`) : ['None detected yet']),
-      '',
-      'ACTIONABLE IMPROVEMENTS:',
-      ...(result.improvements.length ? result.improvements.map((i) => `* ${i}`) : ['Solid baseline!']),
-      '',
-      'Note: Estimates ATS readiness locally in your browser; does not represent a universal employer ATS score.',
-      'Need help rebuilding your resume? https://resumefixr.vikashgupta.online/',
-    ];
-    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
+    const win = window.open('', '_blank', 'width=820,height=900');
+    if (!win) return;
+    const rows = result.categories
+      .map(
+        (c) =>
+          `<tr><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-weight:600">${c.name}</td><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;color:#2563EB;font-weight:700">${c.score} / ${c.maxScore}</td><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;color:#475569">${c.summary}</td></tr>`
+      )
+      .join('');
+    win.document.write(`<!doctype html><html><head><title>ResumeFixr ATS Report</title><style>body{font-family:system-ui,sans-serif;color:#101828;padding:32px;max-width:760px;margin:auto}h1{margin:0;font-size:22px}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}ul{font-size:13px;line-height:1.6}</style></head><body>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2563EB;padding-bottom:12px">
+        <div><h1>ResumeFixr ATS Readiness Report</h1><p style="margin:4px 0 0;color:#64748B;font-size:13px">${file?.name || 'Resume'} &bull; ${result.wordCount} words &bull; ~${result.pageCount} page(s)</p></div>
+        <div style="text-align:right"><div style="font-size:32px;font-weight:800;color:#2563EB">${result.totalScore}/100</div><div style="font-size:12px;font-weight:600">${result.gradeLabel}</div></div>
+      </div>
+      <table><thead><tr style="background:#F8FAFC;text-align:left"><th style="padding:8px 12px">Category</th><th style="padding:8px 12px">Score</th><th style="padding:8px 12px">Details</th></tr></thead><tbody>${rows}</tbody></table>
+      <h3 style="margin-top:20px;font-size:15px">Identified Strengths</h3><ul>${(result.strengths.length ? result.strengths : ['Upload a fuller resume to surface strengths.']).map((s) => `<li>${s}</li>`).join('')}</ul>
+      <h3 style="margin-top:16px;font-size:15px">Actionable Improvements</h3><ul>${(result.improvements.length ? result.improvements : ['Solid baseline!']).map((i) => `<li>${i}</li>`).join('')}</ul>
+      <p style="margin-top:24px;font-size:11px;color:#64748B">Note: Estimates ATS readiness locally in your browser; does not represent a universal employer ATS score. https://resumefixr.vikashgupta.online/</p>
+      <script>window.onload=()=>{window.print();}</script>
+    </body></html>`);
+    win.document.close();
+  };
+
+  const handleDownloadImage = () => {
+    if (!result) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 760;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Background
+    ctx.fillStyle = '#F8FAFC';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Header bar
+    ctx.fillStyle = '#101828';
+    ctx.fillRect(0, 0, canvas.width, 130);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 34px system-ui, sans-serif';
+    ctx.fillText('ResumeFixr — ATS Readiness Report', 48, 62);
+    ctx.fillStyle = '#DBEAFE';
+    ctx.font = '18px system-ui, sans-serif';
+    ctx.fillText(`${file?.name || 'Resume'}  •  ${result.wordCount} words  •  ${result.gradeLabel}`, 48, 98);
+
+    // Score badge
+    ctx.fillStyle = '#2563EB';
+    ctx.fillRect(850, 28, 180, 74);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 36px system-ui, sans-serif';
+    ctx.fillText(`${result.totalScore}/100`, 882, 78);
+
+    // Categories
+    let y = 185;
+    result.categories.forEach((cat) => {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(48, y - 30, 984, 78);
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.strokeRect(48, y - 30, 984, 78);
+
+      ctx.fillStyle = '#101828';
+      ctx.font = 'bold 20px system-ui, sans-serif';
+      ctx.fillText(cat.name, 72, y);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '16px system-ui, sans-serif';
+      ctx.fillText(cat.summary, 72, y + 26);
+
+      ctx.fillStyle = '#2563EB';
+      ctx.font = 'bold 22px system-ui, sans-serif';
+      ctx.fillText(`${cat.score} / ${cat.maxScore}`, 920, y + 10);
+
+      y += 96;
+    });
+
+    ctx.fillStyle = '#64748B';
+    ctx.font = '15px system-ui, sans-serif';
+    ctx.fillText('Checked locally at https://resumefixr.vikashgupta.online/ (Zero server storage)', 48, 720);
+
     const a = document.createElement('a');
-    a.href = url;
-    a.download = 'ResumeFixr-ATS-Report.txt';
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'ResumeFixr-ATS-Score.png';
     a.click();
-    URL.revokeObjectURL(url);
   };
 
   const handleShareChecker = async () => {
@@ -368,11 +425,19 @@ export default function AtsChecker() {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={handleDownloadReport}
+                onClick={handleDownloadPdf}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-brand-ink/15 bg-white px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:border-brand-blue hover:text-brand-blue"
               >
                 <Download className="h-3.5 w-3.5" />
-                <span>Download Report</span>
+                <span>Save PDF</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadImage}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-brand-ink/15 bg-white px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:border-brand-blue hover:text-brand-blue"
+              >
+                <ImageIcon className="h-3.5 w-3.5" />
+                <span>Save Image</span>
               </button>
               <button
                 type="button"

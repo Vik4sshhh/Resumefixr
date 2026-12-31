@@ -21,7 +21,7 @@ const priorityWaUrl = buildWhatsAppUrl('Hi ResumeFixr, I would like to place an 
           Place Your Order <span class="text-brand-blue">Directly</span>
         </h2>
         <p class="mt-1.5 max-w-2xl text-sm text-brand-slate">
-          Fastest way: message us directly on WhatsApp. Prefer to submit your details & pay via UPI or PayPal first? Fill this quick order form below so we can reach you via WhatsApp or email.
+          Fastest way: message us directly on WhatsApp. Prefer to submit your order right here without texting? Fill out the form below and we will reach out to your email.
         </p>
       </div>
       <a
@@ -38,82 +38,98 @@ const priorityWaUrl = buildWhatsAppUrl('Hi ResumeFixr, I would like to place an 
 
     <div class="mt-8 grid gap-8 lg:grid-cols-12">
       <!-- Order Details Form -->
-      <form id="direct-order-form" class="space-y-4 lg:col-span-7">
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label for="order-name" class="block text-xs font-semibold text-brand-ink">Full Name *</label>
-            <input
-              id="order-name"
-              type="text"
-              required
-              placeholder="e.g., Aarav Sharma"
-              class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
-            />
+      <div class="lg:col-span-7">
+        <form id="direct-order-form" class="space-y-4" novalidate>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="order-name" class="block text-xs font-semibold text-brand-ink">Full Name *</label>
+              <input
+                id="order-name"
+                name="name"
+                type="text"
+                required
+                minlength="2"
+                placeholder="e.g., Aarav Sharma"
+                class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+              />
+            </div>
+            <div>
+              <label for="order-email" class="block text-xs font-semibold text-brand-ink">Authentic Email Address *</label>
+              <input
+                id="order-email"
+                name="email"
+                type="email"
+                required
+                placeholder="you@gmail.com"
+                class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+              />
+            </div>
           </div>
-          <div>
-            <label for="order-email" class="block text-xs font-semibold text-brand-ink">Email Address * (so we can reach you)</label>
-            <input
-              id="order-email"
-              type="email"
-              required
-              placeholder="you@example.com"
-              class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
-            />
-          </div>
-        </div>
 
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label for="order-phone" class="block text-xs font-semibold text-brand-ink">WhatsApp / Phone Number</label>
-            <input
-              id="order-phone"
-              type="tel"
-              placeholder="+91 98XXXXXXXX"
-              class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
-            />
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="order-phone" class="block text-xs font-semibold text-brand-ink">WhatsApp / Phone Number (Optional)</label>
+              <input
+                id="order-phone"
+                name="phone"
+                type="tel"
+                placeholder="+91 98XXXXXXXX"
+                class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+              />
+            </div>
+            <div>
+              <label for="order-service" class="block text-xs font-semibold text-brand-ink">Select Service *</label>
+              <select
+                id="order-service"
+                name="service"
+                class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+              >
+                {allOptions.map((opt) => (
+                  <option value={opt.label}>{opt.label}</option>
+                ))}
+              </select>
+            </div>
           </div>
+
           <div>
-            <label for="order-service" class="block text-xs font-semibold text-brand-ink">Select Service *</label>
-            <select
-              id="order-service"
-              class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
-            >
-              {allOptions.map((opt) => (
-                <option value={opt.label}>{opt.label}</option>
-              ))}
-            </select>
+            <label for="order-notes" class="block text-xs font-semibold text-brand-ink">
+              Target Role / Payment Reference (Optional)
+            </label>
+            <textarea
+              id="order-notes"
+              name="notes"
+              rows={3}
+              placeholder="Share your target job role, experience level, or UPI/PayPal transaction ID if you have already paid..."
+              class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud p-3.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+            ></textarea>
           </div>
-        </div>
 
-        <div>
-          <label for="order-notes" class="block text-xs font-semibold text-brand-ink">
-            Target Role / Payment Reference (Optional)
-          </label>
-          <textarea
-            id="order-notes"
-            rows={3}
-            placeholder="Share your target job role, experience level, or UPI/PayPal transaction ID if you have already paid..."
-            class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud p-3.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
-          ></textarea>
-        </div>
+          <div id="order-error" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-800"></div>
 
-        <div class="flex flex-wrap gap-3 pt-2">
+          <button
+            type="submit"
+            id="order-submit-btn"
+            class="inline-flex w-full items-center justify-center rounded-xl bg-brand-ink px-6 py-3.5 text-sm font-bold text-white transition hover:bg-brand-blue disabled:opacity-60"
+          >
+            Submit Order Directly →
+          </button>
+        </form>
+
+        <!-- Success Confirmation -->
+        <div id="order-success" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-emerald-950">
+          <h3 class="font-heading text-lg font-bold text-emerald-900">Order Submitted Successfully!</h3>
+          <p class="mt-2 text-sm leading-relaxed">
+            Thank you! We have received your order details and will reach out to your email shortly with the next steps. If you paid via UPI or PayPal, keep your transaction screenshot handy.
+          </p>
           <button
             type="button"
-            id="order-submit-wa"
-            class="inline-flex flex-1 items-center justify-center rounded-xl bg-brand-blue px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-blue-dark"
+            id="order-another-btn"
+            class="mt-4 inline-flex items-center rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
           >
-            Submit Order via WhatsApp →
-          </button>
-          <button
-            type="button"
-            id="order-submit-email"
-            class="inline-flex items-center justify-center rounded-xl border border-brand-ink/15 bg-white px-5 py-3 text-sm font-semibold text-brand-ink transition hover:border-brand-blue hover:text-brand-blue"
-          >
-            Send via Email ({SITE.email})
+            Place Another Order
           </button>
         </div>
-      </form>
+      </div>
 
       <!-- UPI & PayPal Payment Cards -->
       <div class="space-y-4 lg:col-span-5">
@@ -164,14 +180,14 @@ const priorityWaUrl = buildWhatsAppUrl('Hi ResumeFixr, I would like to place an 
         </div>
 
         <p class="text-[11px] leading-relaxed text-brand-slate">
-          After paying via UPI or PayPal, send your order details via WhatsApp (priority) or Email so we can confirm and start immediately.
+          You can pay via UPI or PayPal and include your transaction reference in the order form, or submit the form first and pay once we confirm over email.
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<script is:inline define:vars={{ waBase: SITE.whatsappBaseUrl, orderEmail: SITE.email }}>
+<script is:inline define:vars={{ orderEmail: SITE.email }}>
   const copyBtn = document.getElementById('copy-upi-btn');
   copyBtn?.addEventListener('click', async () => {
     try {
@@ -181,32 +197,80 @@ const priorityWaUrl = buildWhatsAppUrl('Hi ResumeFixr, I would like to place an 
     } catch {}
   });
 
-  function getOrderText() {
+  const form = document.getElementById('direct-order-form');
+  const errorBox = document.getElementById('order-error');
+  const successBox = document.getElementById('order-success');
+  const submitBtn = document.getElementById('order-submit-btn');
+  const anotherBtn = document.getElementById('order-another-btn');
+
+  const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+  function showError(msg) {
+    if (!errorBox) return;
+    errorBox.textContent = msg;
+    errorBox.classList.remove('hidden');
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox?.classList.add('hidden');
+
     const name = document.getElementById('order-name')?.value?.trim() || '';
     const email = document.getElementById('order-email')?.value?.trim() || '';
     const phone = document.getElementById('order-phone')?.value?.trim() || 'Not provided';
     const service = document.getElementById('order-service')?.value || '';
     const notes = document.getElementById('order-notes')?.value?.trim() || 'None';
 
-    if (!name || !email) {
-      alert('Please enter your Full Name and Email Address so we can reach you.');
-      return null;
+    if (name.length < 2) {
+      showError('Please enter your full name.');
+      return;
     }
 
-    return `Hi ResumeFixr, I would like to place an order:\n• Service: ${service}\n• Name: ${name}\n• Email: ${email}\n• Phone/WhatsApp: ${phone}\n• Notes / Payment Ref: ${notes}`;
-  }
+    if (!EMAIL_REGEX.test(email)) {
+      showError('Please enter a valid, authentic email address (e.g., name@gmail.com).');
+      return;
+    }
 
-  document.getElementById('order-submit-wa')?.addEventListener('click', () => {
-    const msg = getOrderText();
-    if (!msg) return;
-    window.open(`${waBase}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting Order...';
+    }
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${orderEmail}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          service,
+          notes,
+          _subject: `New ResumeFixr Order: ${service} (${name})`,
+          _template: 'table',
+        }),
+      });
+
+      if (!res.ok) throw new Error('Submission failed');
+
+      form.classList.add('hidden');
+      successBox?.classList.remove('hidden');
+      form.reset();
+    } catch {
+      showError('Could not submit automatically right now. Please try again or message us directly on WhatsApp above.');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Order Directly →';
+      }
+    }
   });
 
-  document.getElementById('order-submit-email')?.addEventListener('click', () => {
-    const msg = getOrderText();
-    if (!msg) return;
-    const subject = encodeURIComponent('New ResumeFixr Order Request');
-    const body = encodeURIComponent(msg);
-    window.location.href = `mailto:${orderEmail}?subject=${subject}&body=${body}`;
+  anotherBtn?.addEventListener('click', () => {
+    successBox?.classList.add('hidden');
+    form?.classList.remove('hidden');
   });
 </script>
