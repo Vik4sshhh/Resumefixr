@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: #101828;
+    background-color: #F8FAFC;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Futuristic startup glass & glow utilities */
+.rf-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.10) 0%, transparent 42%),
+    radial-gradient(circle at 85% 22%, rgba(37, 99, 235, 0.08) 0%, transparent 38%),
+    linear-gradient(to right, rgba(16, 24, 40, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 24, 40, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+.rf-dark-grid {
+  background-color: #101828;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(37, 99, 235, 0.15) 0%, transparent 40%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.rf-glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(16, 24, 40, 0.08);
+  box-shadow: 0 12px 40px -16px rgba(16, 24, 40, 0.12);
+}
+
+.rf-dark-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+@keyframes rf-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.rf-float {
+  animation: rf-float 4.5s ease-in-out infinite;
+}
+
+.rf-float-delay {
+  animation: rf-float 4.5s ease-in-out 1.4s infinite;
+}
+
+@keyframes rf-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.rf-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rf-marquee 28s linear infinite;
+}
+
+.rf-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-float,
+  .rf-float-delay,
+  .rf-marquee-track {
+    animation: none;
+  }
+}

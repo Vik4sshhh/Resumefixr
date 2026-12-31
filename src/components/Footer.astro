@@ -1,0 +1,85 @@
+---
+import { SITE, buildWhatsAppUrl, ANALYTICS_EVENTS } from '@/data/site';
+
+const footerWaUrl = buildWhatsAppUrl('Hi ResumeFixr, I would like to know more about your career branding services.');
+---
+
+<footer class="rf-dark-grid border-t border-white/10 text-white">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand -->
+      <div class="space-y-4">
+        <a href="/" class="inline-flex items-center gap-2.5">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1.5">
+            <img src="/images/logo-icon.png" alt="ResumeFixr icon" width="28" height="28" class="h-full w-full object-contain" />
+          </div>
+          <span class="font-heading text-xl font-extrabold tracking-tight text-white">
+            Resume<span class="text-brand-blue">Fixr</span>
+          </span>
+        </a>
+        <p class="text-sm leading-relaxed text-slate-300">
+          Affordable, premium career branding studio. Over <strong class="text-white">{SITE.clientsServed}</strong> resumes transformed across India and global teams.
+        </p>
+        <p class="text-xs font-medium text-brand-pale">{SITE.tagline}</p>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="font-heading text-sm font-semibold uppercase tracking-wider text-white">Services</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+          <li><a href="/#ats-checker" class="hover:text-white transition-colors">Free ATS Resume Checker</a></li>
+          <li><a href="/services/resume-writing" class="hover:text-white transition-colors">ATS Resume Writing (from ₹400)</a></li>
+          <li><a href="/services/portfolio-website" class="hover:text-white transition-colors">Personal Portfolio Websites (₹1,599)</a></li>
+          <li><a href="/pricing" class="hover:text-white transition-colors">Resume + Portfolio Bundle (₹2,000)</a></li>
+          <li><a href="/portfolio" class="hover:text-white transition-colors">Portfolio Showcases</a></li>
+        </ul>
+      </div>
+
+      <!-- Company & Legal -->
+      <div>
+        <h3 class="font-heading text-sm font-semibold uppercase tracking-wider text-white">Resources</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+          <li><a href="/about" class="hover:text-white transition-colors">About ResumeFixr</a></li>
+          <li><a href="/faq" class="hover:text-white transition-colors">FAQ & ATS Methodology</a></li>
+          <li><a href="/privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:text-white transition-colors">Terms & Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div class="space-y-4">
+        <h3 class="font-heading text-sm font-semibold uppercase tracking-wider text-white">Connect</h3>
+        <p class="text-sm text-slate-300">
+          Direct WhatsApp consultation—no forms, no waiting.
+        </p>
+        <div class="flex flex-col gap-2.5">
+          <a
+            href={footerWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track={ANALYTICS_EVENTS.WHATSAPP_CLICKED}
+            data-track-label="footer_whatsapp"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-blue px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-blue-dark"
+          >
+            <span>WhatsApp {SITE.whatsappDisplay}</span>
+          </a>
+          <a
+            href={SITE.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track={ANALYTICS_EVENTS.INSTAGRAM_CLICKED}
+            data-track-label="footer_instagram"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/10"
+          >
+            <span>Instagram {SITE.instagramHandle} ({SITE.instagramFollowers})</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row">
+      <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+      <p>Browser-side ATS checks never store or transmit your resume.</p>
+    </div>
+  </div>
+</footer>

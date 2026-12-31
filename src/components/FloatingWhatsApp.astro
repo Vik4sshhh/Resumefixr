@@ -1,0 +1,21 @@
+---
+import { buildWhatsAppUrl, ANALYTICS_EVENTS } from '@/data/site';
+
+const floatingUrl = buildWhatsAppUrl('Hi ResumeFixr, I would like help with my resume or portfolio.');
+---
+
+<a
+  href={floatingUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with ResumeFixr on WhatsApp"
+  data-track={ANALYTICS_EVENTS.WHATSAPP_CLICKED}
+  data-track-label="floating_whatsapp"
+  class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 rounded-full bg-brand-ink px-4 py-3 text-sm font-semibold text-white shadow-glow-lg ring-1 ring-white/15 transition-transform hover:scale-105 hover:bg-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2"
+>
+  <span class="relative flex h-2.5 w-2.5">
+    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+    <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+  </span>
+  <span>Chat on WhatsApp</span>
+</a>

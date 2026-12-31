@@ -1,0 +1,108 @@
+---
+import { SITE, buildWhatsAppUrl, ANALYTICS_EVENTS } from '@/data/site';
+
+const navLinks = [
+  { label: 'ATS Checker', href: '/#ats-checker' },
+  { label: 'Resume Services', href: '/services/resume-writing' },
+  { label: 'Portfolio Sites', href: '/services/portfolio-website' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Showcase', href: '/portfolio' },
+  { label: 'About', href: '/about' },
+];
+
+const currentPath = Astro.url.pathname;
+const headerWaUrl = buildWhatsAppUrl('Hi ResumeFixr, I would like to discuss my resume or portfolio.');
+---
+
+<header class="sticky top-0 z-40 border-b border-brand-ink/10 bg-white/85 backdrop-blur-xl">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center gap-2.5 focus:outline-none focus:ring-2 focus:ring-brand-blue rounded-lg">
+      <img
+        src="/images/logo-icon.png"
+        alt="ResumeFixr Fold icon"
+        width="36"
+        height="36"
+        class="h-9 w-9 object-contain"
+      />
+      <div class="flex flex-col leading-none">
+        <span class="font-heading text-lg font-extrabold tracking-tight text-brand-ink">
+          Resume<span class="text-brand-blue">Fixr</span>
+        </span>
+        <span class="text-[10px] font-medium uppercase tracking-wider text-brand-slate">
+          Own your next move.
+        </span>
+      </div>
+    </a>
+
+    <nav aria-label="Main navigation" class="hidden items-center gap-6 lg:flex">
+      {navLinks.map((link) => {
+        const isActive = currentPath === link.href;
+        return (
+          <a
+            href={link.href}
+            class:list={[
+              'text-sm font-medium transition-colors hover:text-brand-blue',
+              isActive ? 'text-brand-blue font-semibold' : 'text-brand-ink/80',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={headerWaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track={ANALYTICS_EVENTS.WHATSAPP_CLICKED}
+        data-track-label="header_cta"
+        class="inline-flex items-center gap-2 rounded-xl bg-brand-blue px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-blue-dark focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2"
+      >
+        <span>WhatsApp Us</span>
+      </a>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        class="inline-flex items-center justify-center rounded-xl border border-brand-ink/10 bg-brand-cloud p-2 text-brand-ink lg:hidden"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div id="mobile-menu" class="hidden border-t border-brand-ink/10 bg-white px-4 py-4 lg:hidden">
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-3">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="rounded-lg px-3 py-2 text-sm font-medium text-brand-ink hover:bg-brand-pale/40 hover:text-brand-blue"
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="/faq"
+        class="rounded-lg px-3 py-2 text-sm font-medium text-brand-ink hover:bg-brand-pale/40 hover:text-brand-blue"
+      >
+        FAQ
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!isHidden));
+  });
+</script>

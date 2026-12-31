@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy | ResumeFixr"
+  description="ResumeFixr privacy policy explaining browser-side ATS resume processing, zero server storage, and analytics boundaries."
+>
+  <section class="rf-grid-bg py-14 sm:py-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <h1 class="font-heading text-3xl font-extrabold text-brand-ink sm:text-4xl">Privacy Policy</h1>
+      <p class="mt-2 text-xs text-brand-slate">Effective Date: December 2026</p>
+
+      <div class="mt-8 space-y-6 rounded-3xl border border-brand-ink/10 bg-white p-7 text-sm leading-relaxed text-brand-slate shadow-card">
+        <div>
+          <h2 class="font-heading text-lg font-bold text-brand-ink">1. Browser-Side ATS Resume Checker</h2>
+          <p class="mt-1">
+            When you upload a PDF or DOCX file to the ResumeFixr ATS Checker, all file reading, text extraction, and scoring run 100% locally inside your web browser. Your resume is never uploaded to our servers, stored in any database, or shared with third-party AI APIs.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-heading text-lg font-bold text-brand-ink">2. Analytics & Conversion Tracking</h2>
+          <p class="mt-1">
+            We may use privacy-respecting analytics (such as Google Analytics 4, Google Tag Manager, or Meta Pixel) to measure aggregate page visits and button clicks (e.g., WhatsApp CTA clicks or ATS check completions). We never transmit resume text, filenames, contact details, or personal information from your resume to any analytics or advertising platform.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-heading text-lg font-bold text-brand-ink">3. WhatsApp Consultations</h2>
+          <p class="mt-1">
+            When you choose to message us on WhatsApp ({SITE.whatsappDisplay}) to purchase a resume or portfolio service, the details you voluntarily share in chat are used solely to deliver your requested service and are kept confidential.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

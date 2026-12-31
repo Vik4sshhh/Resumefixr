@@ -1,0 +1,212 @@
+---
+import { SERVICES, ANNUAL_PLANS } from '@/data/services';
+import { SITE, buildWhatsAppUrl, ANALYTICS_EVENTS } from '@/data/site';
+
+const allOptions = [
+  ...SERVICES.map((s) => ({ id: s.id, label: `${s.name} (${s.priceFormatted})` })),
+  ...ANNUAL_PLANS.map((p) => ({ id: p.id, label: `${p.name} (${p.priceFormatted}${p.period})` })),
+];
+
+const priorityWaUrl = buildWhatsAppUrl('Hi ResumeFixr, I would like to place an order for my resume/portfolio.');
+---
+
+<section id="order-online" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+  <div class="rounded-3xl border border-brand-ink/10 bg-white p-6 shadow-card sm:p-10">
+    <div class="flex flex-col justify-between gap-4 border-b border-brand-ink/10 pb-6 md:flex-row md:items-center">
+      <div>
+        <span class="inline-flex items-center rounded-full bg-brand-pale px-3 py-1 text-xs font-semibold text-brand-blue">
+          Direct Website Order • WhatsApp Priority
+        </span>
+        <h2 class="mt-3 font-heading text-2xl font-extrabold text-brand-ink sm:text-3xl">
+          Place Your Order <span class="text-brand-blue">Directly</span>
+        </h2>
+        <p class="mt-1.5 max-w-2xl text-sm text-brand-slate">
+          Fastest way: message us directly on WhatsApp. Prefer to submit your details & pay via UPI or PayPal first? Fill this quick order form below so we can reach you via WhatsApp or email.
+        </p>
+      </div>
+      <a
+        href={priorityWaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track={ANALYTICS_EVENTS.WHATSAPP_CLICKED}
+        data-track-label="order_section_priority_wa"
+        class="inline-flex shrink-0 items-center justify-center rounded-xl bg-brand-blue px-5 py-3 text-sm font-bold text-white shadow-glow transition hover:bg-brand-blue-dark"
+      >
+        Chat on WhatsApp First (Recommended) →
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-12">
+      <!-- Order Details Form -->
+      <form id="direct-order-form" class="space-y-4 lg:col-span-7">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="order-name" class="block text-xs font-semibold text-brand-ink">Full Name *</label>
+            <input
+              id="order-name"
+              type="text"
+              required
+              placeholder="e.g., Aarav Sharma"
+              class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+            />
+          </div>
+          <div>
+            <label for="order-email" class="block text-xs font-semibold text-brand-ink">Email Address * (so we can reach you)</label>
+            <input
+              id="order-email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+            />
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="order-phone" class="block text-xs font-semibold text-brand-ink">WhatsApp / Phone Number</label>
+            <input
+              id="order-phone"
+              type="tel"
+              placeholder="+91 98XXXXXXXX"
+              class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+            />
+          </div>
+          <div>
+            <label for="order-service" class="block text-xs font-semibold text-brand-ink">Select Service *</label>
+            <select
+              id="order-service"
+              class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud px-3.5 py-2.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+            >
+              {allOptions.map((opt) => (
+                <option value={opt.label}>{opt.label}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="order-notes" class="block text-xs font-semibold text-brand-ink">
+            Target Role / Payment Reference (Optional)
+          </label>
+          <textarea
+            id="order-notes"
+            rows={3}
+            placeholder="Share your target job role, experience level, or UPI/PayPal transaction ID if you have already paid..."
+            class="mt-1.5 w-full rounded-xl border border-brand-ink/15 bg-brand-cloud p-3.5 text-sm text-brand-ink focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button
+            type="button"
+            id="order-submit-wa"
+            class="inline-flex flex-1 items-center justify-center rounded-xl bg-brand-blue px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-blue-dark"
+          >
+            Submit Order via WhatsApp →
+          </button>
+          <button
+            type="button"
+            id="order-submit-email"
+            class="inline-flex items-center justify-center rounded-xl border border-brand-ink/15 bg-white px-5 py-3 text-sm font-semibold text-brand-ink transition hover:border-brand-blue hover:text-brand-blue"
+          >
+            Send via Email ({SITE.email})
+          </button>
+        </div>
+      </form>
+
+      <!-- UPI & PayPal Payment Cards -->
+      <div class="space-y-4 lg:col-span-5">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
+          <!-- UPI QR -->
+          <div class="rounded-2xl border border-brand-ink/10 bg-brand-cloud p-4 text-center">
+            <p class="font-heading text-xs font-bold uppercase tracking-wider text-brand-blue">Pay via UPI (India)</p>
+            <img
+              src={SITE.payment.upiQrImage}
+              alt="ResumeFixr UPI QR Code"
+              loading="lazy"
+              class="mx-auto mt-3 h-36 w-36 rounded-xl border border-brand-ink/10 bg-white object-contain p-1"
+            />
+            <p class="mt-2.5 text-[11px] font-semibold text-brand-ink">{SITE.payment.upiPayeeName}</p>
+            <div class="mt-1.5 flex items-center justify-center gap-1.5">
+              <code class="rounded bg-white px-2 py-1 text-[10px] font-semibold text-brand-ink border border-brand-ink/10">
+                {SITE.payment.upiId}
+              </code>
+              <button
+                type="button"
+                id="copy-upi-btn"
+                class="rounded bg-brand-ink px-2 py-1 text-[10px] font-semibold text-white hover:bg-brand-blue"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- PayPal QR -->
+          <div class="rounded-2xl border border-brand-ink/10 bg-brand-cloud p-4 text-center">
+            <p class="font-heading text-xs font-bold uppercase tracking-wider text-brand-blue">PayPal (International)</p>
+            <img
+              src={SITE.payment.paypalQrImage}
+              alt="ResumeFixr PayPal QR Code"
+              loading="lazy"
+              class="mx-auto mt-3 h-36 w-36 rounded-xl border border-brand-ink/10 bg-white object-contain p-1"
+            />
+            <p class="mt-2.5 text-[11px] font-semibold text-brand-ink">PayPal.me/VikashG2</p>
+            <a
+              href={SITE.payment.paypalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-1.5 inline-flex items-center justify-center rounded-lg bg-brand-ink px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-brand-blue"
+            >
+              Open PayPal ↗
+            </a>
+          </div>
+        </div>
+
+        <p class="text-[11px] leading-relaxed text-brand-slate">
+          After paying via UPI or PayPal, send your order details via WhatsApp (priority) or Email so we can confirm and start immediately.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ waBase: SITE.whatsappBaseUrl, orderEmail: SITE.email }}>
+  const copyBtn = document.getElementById('copy-upi-btn');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('vikash.gupta.5@superyes');
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => (copyBtn.textContent = 'Copy'), 1800);
+    } catch {}
+  });
+
+  function getOrderText() {
+    const name = document.getElementById('order-name')?.value?.trim() || '';
+    const email = document.getElementById('order-email')?.value?.trim() || '';
+    const phone = document.getElementById('order-phone')?.value?.trim() || 'Not provided';
+    const service = document.getElementById('order-service')?.value || '';
+    const notes = document.getElementById('order-notes')?.value?.trim() || 'None';
+
+    if (!name || !email) {
+      alert('Please enter your Full Name and Email Address so we can reach you.');
+      return null;
+    }
+
+    return `Hi ResumeFixr, I would like to place an order:\n• Service: ${service}\n• Name: ${name}\n• Email: ${email}\n• Phone/WhatsApp: ${phone}\n• Notes / Payment Ref: ${notes}`;
+  }
+
+  document.getElementById('order-submit-wa')?.addEventListener('click', () => {
+    const msg = getOrderText();
+    if (!msg) return;
+    window.open(`${waBase}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  });
+
+  document.getElementById('order-submit-email')?.addEventListener('click', () => {
+    const msg = getOrderText();
+    if (!msg) return;
+    const subject = encodeURIComponent('New ResumeFixr Order Request');
+    const body = encodeURIComponent(msg);
+    window.location.href = `mailto:${orderEmail}?subject=${subject}&body=${body}`;
+  });
+</script>

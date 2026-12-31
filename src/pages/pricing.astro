@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServicesGrid from '@/components/ServicesGrid.astro';
+import DirectOrderSection from '@/components/DirectOrderSection.astro';
+import { ANNUAL_PLANS } from '@/data/services';
+import { buildWhatsAppUrl, ANALYTICS_EVENTS } from '@/data/site';
+---
+
+<BaseLayout
+  title="Pricing & Packages | ResumeFixr"
+  description="Transparent pricing for ATS resume writing (₹400–₹800), personal portfolio websites (₹1,599 with hosting), Resume + Portfolio bundle (₹2,000), and Portfolio Care (₹399/year unlimited updates)."
+>
+  <div class="rf-grid-bg pt-10">
+    <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <h1 class="font-heading text-4xl font-extrabold text-brand-ink sm:text-5xl">
+        Simple, Honest <span class="text-brand-blue">Pricing.</span>
+      </h1>
+      <p class="mx-auto mt-3 max-w-2xl text-sm text-brand-slate sm:text-base">
+        No subscriptions, no hidden upsells, and no mandatory payment gateways—book directly via WhatsApp.
+      </p>
+    </div>
+
+    <ServicesGrid />
+
+    <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-brand-ink/10 bg-white p-6 sm:p-8">
+        <h2 class="font-heading text-2xl font-bold text-brand-ink">Annual Portfolio Care Plan</h2>
+        <div class="mt-6 grid gap-6 md:grid-cols-1 max-w-2xl">
+          {ANNUAL_PLANS.map((plan) => (
+            <div class="rounded-2xl border border-brand-ink/10 bg-brand-cloud p-5">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-heading text-lg font-bold text-brand-ink">{plan.name}</h3>
+                <span class="font-heading text-2xl font-extrabold text-brand-blue">
+                  {plan.priceFormatted}<span class="text-xs font-normal text-brand-slate">{plan.period}</span>
+                </span>
+              </div>
+              <p class="mt-2 text-xs text-brand-slate">{plan.description}</p>
+              <a
+                href={buildWhatsAppUrl(plan.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track={ANALYTICS_EVENTS.PRICING_CLICKED}
+                data-track-label={plan.id}
+                class="mt-4 inline-flex items-center justify-center rounded-xl bg-brand-ink px-4 py-2 text-xs font-semibold text-white hover:bg-brand-blue"
+              >
+                Select {plan.name} →
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <DirectOrderSection />
+  </div>
+</BaseLayout>

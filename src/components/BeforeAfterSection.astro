@@ -1,0 +1,125 @@
+---
+import { buildWhatsAppUrl, ANALYTICS_EVENTS } from '@/data/site';
+
+const waTransformUrl = buildWhatsAppUrl('Hi ResumeFixr, I saw the Before & After transformation and want to upgrade my resume.');
+---
+
+<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+  <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <div>
+      <span class="inline-flex items-center rounded-full bg-brand-pale px-3 py-1 text-xs font-semibold text-brand-blue">
+        Before & After Transformation
+      </span>
+      <h2 class="mt-3 font-heading text-3xl font-extrabold text-brand-ink sm:text-4xl">
+        From ATS-Blocked to <span class="text-brand-blue">Recruiter-Ready.</span>
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm text-brand-slate sm:text-base">
+        See how restructuring layout, replacing passive duties with measurable impact, and aligning keywords transforms readability.
+      </p>
+    </div>
+    <a
+      href={waTransformUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track={ANALYTICS_EVENTS.WHATSAPP_CLICKED}
+      data-track-label="before_after_cta"
+      class="inline-flex shrink-0 items-center justify-center rounded-xl bg-brand-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-blue"
+    >
+      Transform My Resume →
+    </a>
+  </div>
+
+  <div class="mt-10 grid gap-6 lg:grid-cols-2">
+    <!-- BEFORE -->
+    <div class="rounded-3xl border border-rose-200 bg-white p-6 shadow-card">
+      <div class="flex items-center justify-between border-b border-brand-ink/10 pb-4">
+        <div>
+          <span class="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-bold text-rose-700">
+            BEFORE • Unoptimized Resume
+          </span>
+          <h3 class="mt-2 font-heading text-lg font-bold text-brand-ink">Rohan Verma</h3>
+        </div>
+        <div class="text-right">
+          <span class="font-heading text-2xl font-extrabold text-rose-600">42</span>
+          <span class="block text-[11px] font-medium text-brand-slate">/ 100 ATS Est.</span>
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-4 rounded-2xl border border-dashed border-rose-200 bg-rose-50/40 p-5 text-xs text-brand-slate">
+        <div class="flex items-center justify-between opacity-75">
+          <div class="space-y-1">
+            <p class="font-semibold text-brand-ink blur-[1.5px]">rohan.v.1999@email.com | +91 98XXXXXX10</p>
+            <p class="text-[11px]">2-column graphic table header with embedded photo</p>
+          </div>
+          <span class="rounded bg-rose-100 px-2 py-0.5 text-[10px] font-semibold text-rose-700">Parsing Risk</span>
+        </div>
+
+        <div>
+          <p class="font-bold uppercase tracking-wider text-brand-ink/70">Objective</p>
+          <p class="mt-1 italic">
+            "Seeking a challenging position in a reputed organization where I can utilize my skills and grow professionally."
+          </p>
+        </div>
+
+        <div>
+          <p class="font-bold uppercase tracking-wider text-brand-ink/70">Work Experience</p>
+          <ul class="mt-1.5 list-disc space-y-1 pl-4">
+            <li>Responsible for handling client operations and daily reporting.</li>
+            <li>Worked on Excel sheets and coordinated with team members.</li>
+            <li>Helped in improving process efficiency and resolving tickets.</li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="mt-4 space-y-1.5 text-xs text-rose-800">
+        <li>• Graphic header & multi-column table scrambles ATS text order</li>
+        <li>• Generic objective & passive duties with zero metrics</li>
+        <li>• Missing structured technical & domain keywords</li>
+      </ul>
+    </div>
+
+    <!-- AFTER -->
+    <div class="relative rounded-3xl border border-brand-blue/30 bg-white p-6 shadow-glow">
+      <div class="flex items-center justify-between border-b border-brand-ink/10 pb-4">
+        <div>
+          <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-700">
+            AFTER • ResumeFixr ATS-Ready
+          </span>
+          <h3 class="mt-2 font-heading text-lg font-bold text-brand-ink">Rohan Verma</h3>
+        </div>
+        <div class="text-right">
+          <span class="font-heading text-2xl font-extrabold text-emerald-600">88</span>
+          <span class="block text-[11px] font-medium text-brand-slate">/ 100 ATS Est.</span>
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-4 rounded-2xl border border-brand-blue/20 bg-brand-cloud p-5 text-xs text-brand-ink">
+        <div class="border-b border-brand-ink/10 pb-2">
+          <p class="font-heading text-sm font-bold text-brand-ink">ROHAN VERMA — Operations & Process Analyst</p>
+          <p class="text-[11px] text-brand-slate">Bengaluru, India • Email • Phone • LinkedIn</p>
+        </div>
+
+        <div>
+          <p class="font-bold uppercase tracking-wider text-brand-blue">Professional Summary</p>
+          <p class="mt-1 leading-relaxed text-brand-ink/90">
+            Operations Analyst with 3+ years of experience streamlining SLA workflows, automating MIS reporting in Excel/SQL, and reducing ticket turnaround times by 28%.
+          </p>
+        </div>
+
+        <div>
+          <p class="font-bold uppercase tracking-wider text-brand-blue">Experience</p>
+          <ul class="mt-1.5 list-disc space-y-1 pl-4 text-brand-ink/90">
+            <li>Automated daily SLA & KPI dashboards using <strong>SQL and Power Query</strong>, cutting manual reporting time by <strong>6 hours/week</strong>.</li>
+            <li>Resolved <strong>1,200+ client escalations</strong> with a <strong>96% CSAT</strong> score across cross-functional engineering teams.</li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="mt-4 space-y-1.5 text-xs text-emerald-800">
+        <li>• Single-column linear layout for clean ATS text extraction</li>
+        <li>• Action verbs + quantified business metrics (28%, 6 hrs/wk, 96% CSAT)</li>
+        <li>• Role-specific keywords integrated naturally across sections</li>
+      </ul>
+    </div>
+  </div>
+</section>
