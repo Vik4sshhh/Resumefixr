@@ -9,6 +9,8 @@ import {
   ArrowRight,
   RotateCcw,
   Target,
+  Download,
+  Share2,
 } from 'lucide-react';
 import { parseResumeFile, analyzeResumeText, ResumeParseError } from '../lib/fileParser';
 import type { ATSAnalysisResult } from '../lib/atsScorer';
@@ -24,6 +26,7 @@ export default function AtsChecker() {
   const [stageLabel, setStageLabel] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ATSAnalysisResult | null>(null);
+  const [copiedShare, setCopiedShare] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -96,6 +99,52 @@ export default function AtsChecker() {
     setError(null);
     setProgress(0);
     if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const handleDownloadReport = () => {
+    if (!result) return;
+    const lines = [
+      'RESUMEFIXR — ATS READINESS REPORT',
+      '=================================',
+      `File: ${file?.name || 'Resume'}`,
+      `Total Score: ${result.totalScore} / 100 (${result.gradeLabel})`,
+      `Length: ${result.wordCount} words (~${result.pageCount} page(s))`,
+      '',
+      'CATEGORY BREAKDOWN:',
+      ...result.categories.map((c) => `- ${c.name}: ${c.score}/${c.maxScore} (${c.summary})`),
+      '',
+      'IDENTIFIED STRENGTHS:',
+      ...(result.strengths.length ? result.strengths.map((s) => `+ ${s}`) : ['None detected yet']),
+      '',
+      'ACTIONABLE IMPROVEMENTS:',
+      ...(result.improvements.length ? result.improvements.map((i) => `* ${i}`) : ['Solid baseline!']),
+      '',
+      'Note: Estimates ATS readiness locally in your browser; does not represent a universal employer ATS score.',
+      'Need help rebuilding your resume? https://resumefixr.vikashgupta.online/',
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ResumeFixr-ATS-Report.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleShareChecker = async () => {
+    const shareUrl = 'https://resumefixr.vikashgupta.online/#ats-checker';
+    const shareText = result
+      ? `I just checked my resume on ResumeFixr's free browser-side ATS Checker! Try it here:`
+      : `Check your resume ATS score for free in your browser (zero storage) on ResumeFixr:`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'ResumeFixr Free ATS Checker', text: shareText, url: shareUrl });
+      } else {
+        await navigator.clipboard.writeText(shareUrl);
+        setCopiedShare(true);
+        setTimeout(() => setCopiedShare(false), 2000);
+      }
+    } catch {}
   };
 
   const scoreColor =
@@ -316,14 +365,32 @@ export default function AtsChecker() {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-2 rounded-xl border border-brand-ink/15 bg-white px-4 py-2 text-xs font-semibold text-brand-ink transition hover:bg-brand-cloud"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>Check Another Resume</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleDownloadReport}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-brand-ink/15 bg-white px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:border-brand-blue hover:text-brand-blue"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Download Report</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleShareChecker()}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-brand-ink/15 bg-white px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:border-brand-blue hover:text-brand-blue"
+              >
+                <Share2 className="h-3.5 w-3.5" />
+                <span>{copiedShare ? 'Link Copied!' : 'Share Checker'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-brand-ink/15 bg-white px-3.5 py-2 text-xs font-semibold text-brand-ink transition hover:bg-brand-cloud"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Check Another</span>
+              </button>
+            </div>
           </div>
 
           {/* Category Breakdown */}

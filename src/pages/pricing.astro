@@ -8,7 +8,7 @@ import { buildWhatsAppUrl, ANALYTICS_EVENTS } from '@/data/site';
 
 <BaseLayout
   title="Pricing & Packages | ResumeFixr"
-  description="Transparent pricing for ATS resume writing (₹400–₹800), personal portfolio websites (₹1,599 with hosting), Resume + Portfolio bundle (₹2,000), and Portfolio Care (₹399/year unlimited updates)."
+  description="Transparent pricing for ATS resume writing (₹400–₹800), personal portfolio websites (₹1,599 with hosting), Resume + Portfolio bundle (₹2,000), and Portfolio Care (₹399/year with 20 minor updates)."
 >
   <div class="rf-grid-bg pt-10">
     <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
@@ -35,6 +35,14 @@ import { buildWhatsAppUrl, ANALYTICS_EVENTS } from '@/data/site';
                 </span>
               </div>
               <p class="mt-2 text-xs text-brand-slate">{plan.description}</p>
+              <ul class="mt-3 space-y-1.5 text-xs text-brand-ink/85">
+                {plan.features.map((f) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue"></span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
               <a
                 href={buildWhatsAppUrl(plan.whatsappMessage)}
                 target="_blank"

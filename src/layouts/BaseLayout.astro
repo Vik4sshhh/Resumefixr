@@ -24,8 +24,6 @@ const {
 const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
 const ogImageUrl = new URL(ogImage, SITE.domain).toString();
 
-const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
-const gtmId = import.meta.env.PUBLIC_GTM_ID;
 const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID;
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION;
 
@@ -55,6 +53,12 @@ const schemas = jsonLd
 <!doctype html>
 <html lang="en">
   <head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MFGHB4G3"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
@@ -90,25 +94,6 @@ const schemas = jsonLd
     {schemas.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
-
-    {/* Optional GA4 */}
-    {gaId && (
-      <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
-        <script
-          is:inline
-          set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{anonymize_ip:true});`}
-        />
-      </>
-    )}
-
-    {/* Optional GTM */}
-    {gtmId && (
-      <script
-        is:inline
-        set:html={`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}
-      />
-    )}
 
     {/* Optional Meta Pixel */}
     {metaPixelId && (
