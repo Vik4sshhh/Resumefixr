@@ -237,11 +237,10 @@ const priorityWaUrl = buildWhatsAppUrl('Hi ResumeFixr, I would like to place an 
     }
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${orderEmail}`, {
+      const res = await fetch('/api/order', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Accept: 'application/json',
         },
         body: JSON.stringify({
           name,
@@ -249,18 +248,19 @@ const priorityWaUrl = buildWhatsAppUrl('Hi ResumeFixr, I would like to place an 
           phone,
           service,
           notes,
-          _subject: `New ResumeFixr Order: ${service} (${name})`,
-          _template: 'table',
         }),
       });
 
-      if (!res.ok) throw new Error('Submission failed');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Submission failed');
+      }
 
       form.classList.add('hidden');
       successBox?.classList.remove('hidden');
       form.reset();
-    } catch {
-      showError('Could not submit automatically right now. Please try again or message us directly on WhatsApp above.');
+    } catch (err) {
+      showError(err?.message || 'Could not submit automatically right now. Please try again or message us directly on WhatsApp above.');
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
